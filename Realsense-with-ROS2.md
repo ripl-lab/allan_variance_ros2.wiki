@@ -2,7 +2,7 @@
 
 The following instructions are for recording IMU data from a RealSense D435i camera using ROS 2 on an Ubuntu 22.04 machine.
 
-Skip to step 3 if you already have the dependencies installed or are using the [devcontainer](../.devcontainer/README.md).
+Skip to step 3 if you already have the dependencies installed or are using the [devcontainer](https://github.com/ripl-lab/allan_variance_ros2/blob/main/.devcontainer/README.md).
 
 Prerequisites:
 - Ubuntu 22.04
