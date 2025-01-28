@@ -24,7 +24,7 @@ Otherwise, you can install the following dependencies:
 - Install ros-humble-rosbag2-storage-mcap (https://github.com/ros2/rosbag2/tree/rolling/rosbag2_storage_mcap). `sudo apt install ros-humble-rosbag2 ros-humble-rosbag2-storage-mcap`
 - MCAP CLI (https://mcap.dev/guides/cli)
 
-If not using the devcontainer and you want to record data from the RealSense D435i camera, see the [RealSense ROS2 Integration](https://github.com/ripl-lab/allan_variance_ros2/blob/main/docs/realsense_ros2.md) documentation to install the RealSense ROS2 wrapper and RealSense SDK.
+If not using the devcontainer and you want to record data from the RealSense D435i camera, see the [RealSense ROS2 Integration](Realsense-with-ROS2) documentation to install the RealSense ROS2 wrapper and RealSense SDK.
 
 ## ROS2 package which loads a mcap file of IMU data and computes Allan Variance parameters
 The purpose of this tool is to read a long sequence of IMU data and compute the Angle Random Walk (ARW), Bias Instability and Gyro Random Walk for the gyroscope as well as Velocity Random Walk (VRW), Bias Instability and Accel Random Walk for the accelerometer.
@@ -45,7 +45,7 @@ This tool is designed for Ubuntu 22.04. Attempting to use on another distro or v
 
 Place your IMU on some damped surface and record your IMU data to an mcap file. You must record **at least** 3 hours of data. The longer the sequence, the more accurate the results.
 
-To record an `mcap` file from the RealSense D435i camera, see the [RealSense ROS2 Integration](https://github.com/ripl-lab/allan_variance_ros2/blob/main/docs/realsense_ros2.md) documentation for more information to do so from within this repository.
+To record an `mcap` file from the RealSense D435i camera, see the [RealSense ROS2 Integration](Realsense-with-ROS2) documentation for more information to do so from within this repository.
 
 ### Reorganize ROS messages by timestamp (Recommended)
 
@@ -83,7 +83,7 @@ The mcap config yaml file should always be the provided `config/ros2_mcap_config
 
 ## How to record data from the RealSense D435i camera
 
-See the [RealSense ROS2 Integration](https://github.com/ripl-lab/allan_variance_ros2/blob/main/docs/realsense_ros2.md) documentation for more information.
+See the [RealSense ROS2 Integration](Realsense-with-ROS2) documentation for more information.
 
 ### Example mcap
 
