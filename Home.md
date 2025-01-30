@@ -1,5 +1,7 @@
 # Allan Variance ROS2
 
+This tool is a ROS2 compatible iteration on the original [allan_variance_ros](https://github.com/ori-drs/allan_variance_ros).
+
 - [Prerequisites](#prerequisites)
 - [Record IMU data](#record-imu-data)
 - [Reorganize ROS messages by timestamp](#reorganize-ros-messages-by-timestamp)
