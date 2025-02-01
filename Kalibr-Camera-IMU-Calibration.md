@@ -138,7 +138,7 @@ docker run -it -e "DISPLAY" -e "QT_X11_NO_MITSHM=1" -v "/tmp/.X11-unix:/tmp/.X11
 source devel/setup.bash
 
 # Run the calibration
-rosrun kalibr_calibrate_imu_camera --bag [realsense_camera_imu_calibration.bag] --cam [camchain.yaml] --imu [imu.yaml] --imu-models calibrated --target [target.yaml] --reprojection-sigma 1.0
+rosrun kalibr kalibr_calibrate_imu_camera --bag [realsense_camera_imu_calibration.bag] --cam [camchain.yaml] --imu [imu.yaml] --imu-models calibrated --target [target.yaml] --reprojection-sigma 1.0
 ```
 5. Inspect the final result. You will want to make sure that the spline fitted to the inertial reading was properly fitted. Your accelerometer and gyroscope errors are within their 3-sigma bounds (if not then your IMU noise or the dataset are incorrect). Ensure that your estimated biases do not leave your 3-sigma bounds. If they do leave then your trajectory was too dynamic, or your noise values are not good. Sanity check your final rotation and translation with hand-measured values.
     * ![Camera-IMU Calibration Result](images/imu_camera_calibration_imu_result.png)
