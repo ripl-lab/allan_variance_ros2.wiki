@@ -59,7 +59,7 @@ ros2 launch realsense2_camera rs_launch.py enable_accel:=true enable_gyro:=true 
 ros2 bag record /camera/camera/color/image_raw -s mcap
 
 # Convert the mcap file to a bag file
-rosbags-convert <ros2_bag_folder> --dst realsense_camera_calibration.bag
+rosbags-convert --src <ros2_bag_folder> --dst realsense_camera_calibration.bag
 ```
 4. Run the camera intrinsic calibration
 ```bash
@@ -116,7 +116,7 @@ ros2 launch realsense2_camera rs_launch.py enable_accel:=true enable_gyro:=true 
 ros2 bag record /camera/camera/color/image_raw /camera/camera/imu -s mcap
 
 # Convert the mcap file to a bag file
-rosbags-convert <ros2_bag_folder> --dst realsense_camera_imu_calibration.bag
+rosbags-convert --src <ros2_bag_folder> --dst realsense_camera_imu_calibration.bag
 ```
 4. Run the camera-imu calibration
     * First in the imu.yaml generated in step 1, ensure the imu topic is correct, and you may need to scale the parameters by 5x the white noise values and 10x the random walk values as suggested in the Kalibr documentation.
