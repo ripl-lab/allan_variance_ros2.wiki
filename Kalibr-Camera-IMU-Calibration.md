@@ -75,7 +75,7 @@ docker run -it -e "DISPLAY" -e "QT_X11_NO_MITSHM=1" -v "/tmp/.X11-unix:/tmp/.X11
 source devel/setup.bash
 
 # Run the calibration
-rosrun kalibr kalibr_calibrate_cameras --bag /data/realsense_camera_calibration.bag --target /data/april_6x6.yaml --models pinhole-radtan pinhole-radtan --topics /camera/camera/color/image_raw --bag-freq 10.0 --show-extraction
+rosrun kalibr kalibr_calibrate_cameras --bag /data/realsense_camera_calibration.bag --target /data/april_6x6.yaml --models pinhole-radtan --topics /camera/camera/color/image_raw --bag-freq 10.0 --show-extraction
 ```
 5. Inspect final results in the PDF file that is generated. pay close attention to the final reprojection error graphs, with a good calibration having less than < 0.2-0.5 pixel reprojection errors.
 * ![Camera Intrinsic Calibration Result](images/camera_intrinsic_calibration_result.png)
