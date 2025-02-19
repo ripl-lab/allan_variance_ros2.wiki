@@ -2,6 +2,7 @@
 
 1. Install the [Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension in VSCode
 2. Install Docker on local machine (https://docs.docker.com/desktop/setup/install/linux/ubuntu/)
+3. If you will be using the Realsense camera, install the librealsense libraries locally by following Step 1 in the [Realsense with ROS2 instructions](Realsense-with-ROS2)
 3. Open the allan_variance_ros2 repository in VSCode
 4. Reopen in Container: Use the Command Palette (Ctrl+Shift+P or Cmd+Shift+P on macOS) and select "Remote-Containers: Reopen in Container". This will build the container using the Dockerfile and open your project inside the container
 5. Run `colcon build` to build the workspace: `cd ~/ros2_ws && colcon build`
