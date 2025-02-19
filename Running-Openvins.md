@@ -41,7 +41,23 @@ alias ov_docker="docker run -it --net=host --gpus all \
     --mount type=bind,source=$DOCKER_DATASETS,target=/datasets $1"
 ```
 
-Then save and exit the file. Then to try the container, run:
+Then save and exit the file.
+
+If you have an Nvidia GPU, the docker container will require the nvidia-container-toolkit to be installed to run rviz, follow the instructions at: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html, included below:
+
+```bash
+curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
+  && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
+    sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
+    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+sudo apt-get update
+sudo apt-get install -y nvidia-container-toolkit
+
+sudo nvidia-ctk runtime configure --runtime=docker
+sudo systemctl restart docker
+```
+
+Then to try the container, run:
 
 ```bash
 source ~/.bashrc # after you save and exit
