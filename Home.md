@@ -17,7 +17,7 @@ This tool is a ROS2 compatible iteration on the original [allan_variance_ros](ht
 
 ## Prerequisites
 
-If you do not have Ubuntu 22.04 or just don't want to install the dependencies locally, you can use the devcontainer to easily build and run the tool from any machine. See the [devcontainer README](https://github.com/ripl-lab/allan_variance_ros2/blob/main/.devcontainer/README.md) for more information.
+If you do not have Ubuntu 22.04 or just don't want to install the dependencies locally, you can use the devcontainer to easily build and run the tool from any machine. See the [devcontainer wiki](Devcontainer-Setup) for more information.
 
 Otherwise, you can install the following dependencies:
 
@@ -39,7 +39,7 @@ While there are many open source tools which do the same thing, this package has
 - Written in Python making use of the `mcap` library means the `mcap` file is processed at maximum speed. No need to play back the mcap file.
 - Designed for [Kalibr](https://github.com/ethz-asl/kalibr). Will produce an `imu.yaml` file.
 
-This tool is designed for Ubuntu 22.04. Attempting to use on another distro or version may require some code changes. See the [devcontainer README](https://github.com/ripl-lab/allan_variance_ros2/blob/main/.devcontainer/README.md) for more information.
+This tool is designed for Ubuntu 22.04. Attempting to use on another distro or version may require some code changes. See the [devcontainer wiki](Devcontainer-Setup) for more information.
 
 ## How to use
 
@@ -75,7 +75,7 @@ The next step is to visualize the plots and get parameters. For this run:
 
 ### Convert ROS1 bag to ROS2 mcap
 
-If you have a ROS1 bag file, you can convert it to a ROS2 mcap file using the `convert_ros1_bag_to_ros2_mcap.sh` script. Note to run this script you must have installed the prerequisites with ROS2 or are in the [devcontainer](https://github.com/ripl-lab/allan_variance_ros2/blob/main/.devcontainer/README.md).
+If you have a ROS1 bag file, you can convert it to a ROS2 mcap file using the `convert_ros1_bag_to_ros2_mcap.sh` script. Note to run this script you must have installed the prerequisites with ROS2 or are in the [devcontainer](Devcontainer-Setup).
 
 Run the script with the following arguments, replacing with the path to your ROS1 bag file, the name of the output ROS2 mcap file.
 
