@@ -27,7 +27,6 @@ git clone https://github.com/IntelRealSense/librealsense.git
 cd librealsense
 git checkout development
 ./scripts/setup_udev_rules.sh
-./scripts/patch-realsense-ubuntu-lts-hwe.sh
 
 mkdir build && cd build
 cmake ../
