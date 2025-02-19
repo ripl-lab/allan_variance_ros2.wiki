@@ -12,6 +12,23 @@ Prerequisites:
 
 1. Install RealSense SDK: Install the Intel RealSense SDK, which provides the necessary drivers and tools to interface with the camera. You can find installation instructions on the Intel RealSense GitHub page (https://github.com/IntelRealSense/librealsense). Specifically, follow the instructions for Ubuntu 22.04: https://github.com/IntelRealSense/librealsense/blob/master/doc/distribution_linux.md which are also included below.
 
+First install the dependencies and setup the permissions as described [here](https://github.com/IntelRealSense/librealsense/blob/v2.56.3/doc/installation.md):
+
+```bash
+sudo apt-get update && sudo apt-get upgrade && sudo apt-get dist-upgrade
+sudo apt-get install libssl-dev libusb-1.0-0-dev libudev-dev pkg-config libgtk-3-dev
+sudo apt-get install git wget cmake build-essential
+sudo apt-get install libglfw3-dev libgl1-mesa-dev libglu1-mesa-dev at
+
+git clone https://github.com/IntelRealSense/librealsense.git
+cd librealsense
+git checkout v2.56.3
+./scripts/setup_udev_rules.sh
+./scripts/patch-realsense-ubuntu-lts-hwe.sh
+```
+
+Then install the librealsense libraries:
+
 ```bash
     sudo mkdir -p /etc/apt/keyrings
     curl -sSf https://librealsense.intel.com/Debian/librealsense.pgp | sudo tee /etc/apt/keyrings/librealsense.pgp > /dev/null
