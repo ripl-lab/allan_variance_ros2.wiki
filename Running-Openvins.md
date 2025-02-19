@@ -70,6 +70,7 @@ ov_docker ov_ros2_22_04 bash
 cd catkin_ws
 
 # Build and source the workspace
+export MAKEFLAGS="-j 2"
 colcon build --event-handlers console_cohesion+
 source install/setup.bash
 
@@ -105,6 +106,7 @@ ov_docker ov_ros2_22_04 ros2 run rviz2 rviz2 -d /catkin_ws/src/open_vins/ov_msck
 # Run the node in another terminal
 ov_docker ov_ros2_22_04 bash
 cd catkin_ws
+export MAKEFLAGS="-j 2"
 colcon build --event-handlers console_cohesion+
 source install/setup.bash
 ros2 launch ov_msckf subscribe.launch.py config:=<config_name>
