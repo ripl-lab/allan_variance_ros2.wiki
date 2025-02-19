@@ -2,17 +2,20 @@
 
 The following instructions are for recording IMU data from a RealSense D435i camera using ROS 2 on an Ubuntu 22.04 machine.
 
-Skip to step 3 if you already have the dependencies installed or are using the [devcontainer](https://github.com/ripl-lab/allan_variance_ros2/blob/main/.devcontainer/README.md).
+Skip to step 3 if you already have the dependencies installed.
+
+> If you are using the devcontainer, only follow Step 1 on your local system before you start the container and then skip to Step 3 within the container
 
 Prerequisites:
 - Ubuntu 22.04
-- ROS 2 Humble (https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
-- Install ros-humble-rosbag2-storage-mcap (https://github.com/ros2/rosbag2/tree/rolling/rosbag2_storage_mcap). `sudo apt install ros-humble-rosbag2 ros-humble-rosbag2-storage-mcap`
 - RealSense D435i
+- The following only if you are not using the devcontainer for the allan_variance_ros2 project
+    - ROS 2 Humble (https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
+    - Install ros-humble-rosbag2-storage-mcap (https://github.com/ros2/rosbag2/tree/rolling/rosbag2_storage_mcap). `sudo apt install ros-humble-rosbag2 ros-humble-rosbag2-storage-mcap`
 
-1. Install RealSense SDK: Install the Intel RealSense SDK, which provides the necessary drivers and tools to interface with the camera. You can find installation instructions on the Intel RealSense GitHub page (https://github.com/IntelRealSense/librealsense). Specifically, follow the instructions for Ubuntu 22.04: https://github.com/IntelRealSense/librealsense/blob/master/doc/distribution_linux.md which are also included below.
+1. Install RealSense SDK: Install the Intel RealSense SDK, which provides the necessary drivers and tools to interface with the camera. You can find installation instructions on the Intel RealSense GitHub page (https://github.com/IntelRealSense/librealsense). Specifically, follow the instructions for Ubuntu 22.04 in the development branch: https://github.com/IntelRealSense/librealsense/blob/development/doc/installation.md which are also included below.
 
-First install the dependencies and setup the permissions as described [here](https://github.com/IntelRealSense/librealsense/blob/v2.56.3/doc/installation.md):
+> Installation from debian is possible through the instructions at https://github.com/IntelRealSense/librealsense/blob/development/doc/distribution_linux.md however due to issues with kernal versions, it is recommended to build from source following the instructions below
 
 ```bash
 sudo apt-get update && sudo apt-get upgrade && sudo apt-get dist-upgrade
@@ -22,22 +25,14 @@ sudo apt-get install libglfw3-dev libgl1-mesa-dev libglu1-mesa-dev at
 
 git clone https://github.com/IntelRealSense/librealsense.git
 cd librealsense
-git checkout v2.56.3
+git checkout development
 ./scripts/setup_udev_rules.sh
 ./scripts/patch-realsense-ubuntu-lts-hwe.sh
-```
 
-Then install the librealsense libraries:
-
-```bash
-    sudo mkdir -p /etc/apt/keyrings
-    curl -sSf https://librealsense.intel.com/Debian/librealsense.pgp | sudo tee /etc/apt/keyrings/librealsense.pgp > /dev/null
-    echo "deb [signed-by=/etc/apt/keyrings/librealsense.pgp] https://librealsense.intel.com/Debian/apt-repo `lsb_release -cs` main" | sudo tee /etc/apt/sources.list.d/librealsense.list
-    sudo apt-get update
-    sudo apt-get install librealsense2-dkms
-    sudo apt-get install librealsense2-utils
-    sudo apt-get install librealsense2-dev
-    sudo apt-get install librealsense2-dbg
+mkdir build && cd build
+cmake ../
+cmake ../ -DBUILD_EXAMPLES=true
+sudo make uninstall && make clean && make && sudo make -j$(($(nproc)-1)) install
 ```
 
 2. Install RealSense ROS 2 Wrapper: This allows you to use the camera with ROS 2. You can install it from source or binaries. Here are the basic steps to install from source included below: (https://github.com/IntelRealSense/realsense-ros)
