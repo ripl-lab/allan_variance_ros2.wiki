@@ -47,16 +47,24 @@ codeOffset: 0            #code offset for the first tag in the aprilboard
     * This can either be recorded in ROS1 to a .bag file or ROS2 to an .mcap file and then converted to a .bag file which is what is described below.
     * The topics to record from the Intel RealSense D435i camera are:
         * `/camera/camera/color/image_raw`
+        * `/camera/camera/infra1/image_rect_raw` - Left camera
+        * `/camera/camera/infra2/image_rect_raw` - Right camera
     * The following steps are assuming the realsense ROS2 wrapper is already installed or using the devcontainer of the allan_variance_ros2 repo as described in the [Using Realsense with ROS2](Realsense-with-ROS2) documentation.
 ```bash
 # Source your workspace
 source ~/ros2_ws/install/local_setup.bash
 
 # Launch the RealSense node
-ros2 launch realsense2_camera rs_launch.py enable_accel:=true enable_gyro:=true unite_imu_method:=2
+# Unite IMU method needs to be set to `2` so accel and gyro are on the same /camera/camera/imu topic
+# Here, the infra cameras are recorded at Record at 848x480 at 30 FPS (also has 1280x720, 640x480 etc..) and the rgb camera at 1280x720 at 30 FPS
+ros2 launch realsense2_camera rs_launch.py enable_accel:=true enable_gyro:=true unite_imu_method:=2 enable_infra1:=true enable_infra2:=true depth_module.infra_profile:=848x480x30 rgb_camera.color_profile:=1280x720x30
+
+# To view camera streams from published topics, can either use rqt_image_view and select the topic in the dropdown, or add an Image panel in rviz
+ros2 run rqt_image_view rqt_image_view
+ros2 run rviz2 rviz2
 
 # In a new terminal, record the data while moving the camera around to see the calibration board from different orientations, distances, and in each part of the image plane for about 30 seconds.
-ros2 bag record /camera/camera/color/image_raw -s mcap
+ros2 bag record /camera/camera/infra1/image_rect_raw /camera/camera/infra2/image_rect_raw -s mcap
 
 # Convert the mcap file to a bag file
 rosbags-convert --src <ros2_bag_folder> --dst realsense_camera_calibration.bag
@@ -75,7 +83,8 @@ docker run -it -e "DISPLAY" -e "QT_X11_NO_MITSHM=1" -v "/tmp/.X11-unix:/tmp/.X11
 source devel/setup.bash
 
 # Run the calibration
-rosrun kalibr kalibr_calibrate_cameras --bag /data/realsense_camera_calibration.bag --target /data/april_6x6.yaml --models pinhole-radtan --topics /camera/camera/color/image_raw --bag-freq 10.0 --show-extraction
+# Here, need to specify models parameter, one for each camera, either pinhole-equi or pinhole-radtan
+rosrun kalibr kalibr_calibrate_cameras --bag /data/realsense_camera_calibration.bag --target /data/april_6x6.yaml --models pinhole-equi pinhole-equi --topics /camera/camera/infra1/image_rect_raw /camera/camera/infra2/image_rect_raw --bag-freq 10.0 --show-extraction
 ```
 5. Inspect final results in the PDF file that is generated. pay close attention to the final reprojection error graphs, with a good calibration having less than < 0.2-0.5 pixel reprojection errors.
 * ![Camera Intrinsic Calibration Result](images/camera_intrinsic_calibration_result.png)
@@ -102,24 +111,30 @@ codeOffset: 0            #code offset for the first tag in the aprilboard
 3. Record a ROS bag and ensure that the calibration board can be seen from different orientations, distances, and mostly in the center of the image. You should move in smooth non-jerky motions with a trajectory that excites as many orientation and translational directions as possible at the same time. A 30-60 second dataset is normally enough to allow for calibration.
     * This can either be recorded in ROS1 to a .bag file or ROS2 to an .mcap file and then converted to a .bag file which is what is described below.
         * The topics to record from the Intel RealSense D435i camera are:
-            * `/camera/camera/color/image_raw` at 20 Hz
             * `/camera/camera/imu` at 200 Hz
+            * `/camera/camera/infra1/image_rect_raw` - Left camera
+            * `/camera/camera/infra2/image_rect_raw` - Right camera
+            * `/camera/camera/color/image_raw` at 20 Hz, Do not need this if using the stereo cameras
         * The following steps are assuming the realsense ROS2 wrapper is already installed or using the devcontainer of the allan_variance_ros2 repo as described in the [Using Realsense with ROS2](Realsense-with-ROS2) documentation.
 ```bash
 # Source your workspace
 source ~/ros2_ws/install/local_setup.bash
 
 # Launch the RealSense node
-ros2 launch realsense2_camera rs_launch.py enable_accel:=true enable_gyro:=true unite_imu_method:=2
+ros2 launch realsense2_camera rs_launch.py enable_accel:=true enable_gyro:=true unite_imu_method:=2 enable_infra1:=true enable_infra2:=true depth_module.infra_profile:=848x480x30 rgb_camera.color_profile:=1280x720x30
+
+# To view camera streams from published topics, can either use rqt_image_view and select the topic in the dropdown, or add an Image panel in rviz
+ros2 run rqt_image_view rqt_image_view
+ros2 run rviz2 rviz2
 
 # In a new terminal, record the data while moving the camera around to see the calibration board from different orientations, distances, and in each part of the image plane for about 30 seconds.
-ros2 bag record /camera/camera/color/image_raw /camera/camera/imu -s mcap
+ros2 bag record /camera/camera/infra1/image_rect_raw /camera/camera/infra2/image_rect_raw /camera/camera/imu -s mcap
 
 # Convert the mcap file to a bag file
 rosbags-convert --src <ros2_bag_folder> --dst realsense_camera_imu_calibration.bag
 ```
 4. Run the camera-imu calibration
-    * First in the imu.yaml generated in step 1, ensure the imu topic is correct, and you may need to scale the parameters by 5x the white noise values and 10x the random walk values as suggested in the Kalibr documentation.
+    * First in the imu.yaml generated in step 1, ensure the imu topic is correct, and you may need to scale the parameters by 5x the white noise values and 10x the random walk values as suggested in the Kalibr documentation to account for unmodelled effects. Attempt first without scaling and see how accurate the result plots are within the 3-sigma error bounds.
     * Then run the following command to perform the calibration
 ```bash
 # Set the folder on your local where the following files are placed:
@@ -138,7 +153,9 @@ docker run -it -e "DISPLAY" -e "QT_X11_NO_MITSHM=1" -v "/tmp/.X11-unix:/tmp/.X11
 source devel/setup.bash
 
 # Run the calibration
-rosrun kalibr kalibr_calibrate_imu_camera --bag [realsense_camera_imu_calibration.bag] --cam [camchain.yaml] --imu [imu.yaml] --imu-models calibrated --target [target.yaml] --reprojection-sigma 1.0
+# Here, need to specify IMU Models, either scale-misalignment or calibrated (default)
+# the --cam config is the yaml generated in the camera calibration in Step 2: Camera Intrinsic Calibration above
+rosrun kalibr kalibr_calibrate_imu_camera --bag [realsense_camera_imu_calibration.bag] --cam [camchain.yaml] --imu [imu.yaml] --imu-models scale-misalignment scale-misalignment --target [target.yaml] --reprojection-sigma 1.0
 ```
 5. Inspect the final result. You will want to make sure that the spline fitted to the inertial reading was properly fitted. Your accelerometer and gyroscope errors are within their 3-sigma bounds (if not then your IMU noise or the dataset are incorrect). Ensure that your estimated biases do not leave your 3-sigma bounds. If they do leave then your trajectory was too dynamic, or your noise values are not good. Sanity check your final rotation and translation with hand-measured values.
     * ![Camera-IMU Calibration Result](images/imu_camera_calibration_imu_result.png)
