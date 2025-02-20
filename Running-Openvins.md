@@ -91,16 +91,24 @@ Required files:
 These files need to be placed in `src/open_vins/ov_msckf/config/<config_name>` where the `config_name` is a unique folder name for your config files:
 - `estimator_config.yaml` - Contains OpenVINS specific configuration files. Each of these can be overridden in the launch file.
     - The launch file is `src/open_vins/ov_msckf/launch/subscribe.launch.py`
-    - This can be copied from the `euroc_mav` folder
+    - This can be copied from an existing config folder and modified
+    - In this file, we can set the number of cameras, window initialisation time etc
 - `kalibr_imu_chain.yaml` - IMU noise parameters and topic information based on the sensor in the dataset. This should be the same as Kalibr's (see IMU Noise Calibration (Offline)).
-    - This is one of the yaml files obtained from the camera imu calibration
+    - This is one of the yaml files obtained from the camera imu calibration. Copy specific values into this file while maintaining the same format as the examples. The following are the mappings of values:
+        - `C_gyro_i` -> `R_IMUtoGYRO`
+        - `accelerometers: M` -> `Ta`
+        - `gyroscopes: M` -> `Tw`
+        - `gyroscopes: A` -> `Tg`
+    - Note that `%YAML:1.0` needs to be at the top of the file
 - `kalibr_imucam_chain.yaml` - Camera to IMU transformation and camera intrinsics. This should be the same as Kalibr's (see Camera Intrinsic Calibration (Offline)).
-    - This is the other yaml file obtained from the camera imu calibration
+    - This is the other yaml file obtained from the camera imu calibration, copy this file directly
+    - Note that `%YAML:1.0` needs to be at the top of the file as in the existing config examples
 
-For running the node in ros2, use the `src/open_vins/ov_msckf/launch/subscribe.launch.py` file which will pick up configs in the `src/open_vins/ov_msckf/config/` directory.
+For running the node in ros2, use the `src/open_vins/ov_msckf/launch/subscribe.launch.py` file which will pick up configs in the `src/open_vins/ov_msckf/config/` directory. To this file, we can passthe config parameter for the name of the config folder and pass the max_cameras:=1 flag to run monocular estimation (one camera only).
+
 
 ```bash
-# Run rviz in one terminal
+# Run rviz in one terminal to view results
 ov_docker ov_ros2_22_04 ros2 run rviz2 rviz2 -d /catkin_ws/src/open_vins/ov_msckf/launch/display_ros2.rviz
 
 # Run the node in another terminal
