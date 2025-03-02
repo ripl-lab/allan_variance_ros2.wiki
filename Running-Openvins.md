@@ -94,7 +94,7 @@ These files need to be placed in `src/open_vins/ov_msckf/config/<config_name>` w
     - This can be copied from an existing config folder and modified
     - In this file, we can set the number of cameras, window initialisation time etc
 - `kalibr_imu_chain.yaml` - IMU noise parameters and topic information based on the sensor in the dataset. This should be the same as Kalibr's (see IMU Noise Calibration (Offline)).
-    - This is one of the yaml files obtained from the camera imu calibration. Copy specific values into this file while maintaining the same format as the examples. The following are the mappings of values:
+    - This is one of the yaml files obtained from the camera imu calibration. Copy specific values into this file while maintaining the same format as the examples. The following are the mappings of values from the *calibration-results-imucam.txt file:
         - `C_gyro_i` -> `R_IMUtoGYRO`
         - `accelerometers: M` -> `Ta`
         - `gyroscopes: M` -> `Tw`
