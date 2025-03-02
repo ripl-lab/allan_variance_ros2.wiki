@@ -104,7 +104,7 @@ These files need to be placed in `src/open_vins/ov_msckf/config/<config_name>` w
     - This is the other yaml file obtained from the camera imu calibration, copy this file directly
     - Note that `%YAML:1.0` needs to be at the top of the file as in the existing config examples
 
-For running the node in ros2, use the `src/open_vins/ov_msckf/launch/subscribe.launch.py` file which will pick up configs in the `src/open_vins/ov_msckf/config/` directory. To this file, we can passthe config parameter for the name of the config folder and pass the max_cameras:=1 flag to run monocular estimation (one camera only).
+For running the node in ros2, use the `src/open_vins/ov_msckf/launch/subscribe.launch.py` file which will pick up configs in the `src/open_vins/ov_msckf/config/` directory. To this file, we can pass the config parameter for the name of the config folder and pass the max_cameras:=1 flag to run monocular estimation (one camera only).
 
 
 ```bash
