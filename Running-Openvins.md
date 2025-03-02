@@ -34,14 +34,38 @@ vi ~/.bashrc # add to the bashrc file
 xhost + &> /dev/null
 export DOCKER_CATKINWS=/home/username/workspace/catkin_ws_ov
 export DOCKER_DATASETS=/home/username/datasets
-alias ov_docker="docker run -it --net=host --gpus all \
-    --env=\"NVIDIA_DRIVER_CAPABILITIES=all\" --env=\"DISPLAY\" \
-    --env=\"QT_X11_NO_MITSHM=1\" --volume=\"/tmp/.X11-unix:/tmp/.X11-unix:rw\" \
-    --mount type=bind,source=$DOCKER_CATKINWS,target=/catkin_ws \
-    --mount type=bind,source=$DOCKER_DATASETS,target=/datasets $1"
+ov_docker() {
+  # First argument is the image name
+  IMAGE_NAME=$1
+  shift
+  
+  # Define a container name based on the image
+  CONTAINER_NAME="${IMAGE_NAME//[:\/]/_}_container"
+  
+  # Check if container exists (running or stopped)
+  if docker ps -a --format "{{.Names}}" | grep -q "^$CONTAINER_NAME$"; then
+    # Container exists, check if it's running
+    if docker ps --format "{{.Names}}" | grep -q "^$CONTAINER_NAME$"; then
+      # Container is running, execute command in it
+      docker exec -it $CONTAINER_NAME "$@"
+    else
+      # Container exists but is stopped, start it and execute command
+      docker start $CONTAINER_NAME
+      docker exec -it $CONTAINER_NAME "$@"
+    fi
+  else
+    # No container exists, create a new one with a specific name
+    docker run -it --name $CONTAINER_NAME --net=host --gpus all \
+      --env="NVIDIA_DRIVER_CAPABILITIES=all" --env="DISPLAY" \
+      --env="QT_X11_NO_MITSHM=1" --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" \
+      --mount type=bind,source=$DOCKER_CATKINWS,target=/catkin_ws \
+      --mount type=bind,source=$DOCKER_DATASETS,target=/datasets \
+      $IMAGE_NAME "$@"
+  fi
+}
 ```
 
-Then save and exit the file.
+Then save and exit the file, and open a new terminal.
 
 If you have an Nvidia GPU, the docker container will require the nvidia-container-toolkit to be installed to run rviz, follow the instructions at: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html, included below:
 
@@ -60,19 +84,22 @@ sudo systemctl restart docker
 Then to try the container, run:
 
 ```bash
-source ~/.bashrc # after you save and exit
-
-# Run rviz
-ov_docker ov_ros2_22_04 ros2 run rviz2 rviz2 -d /catkin_ws/src/open_vins/ov_msckf/launch/display_ros2.rviz
-
 # Open a bash shell into the container
 ov_docker ov_ros2_22_04 bash
-cd catkin_ws
+
+# Install package to have ros2 work with ros2 mcaps
+sudo apt install ros-humble-rosbag2 ros-humble-rosbag2-storage-mcap
 
 # Build and source the workspace
+cd catkin_ws
 export MAKEFLAGS="-j 2"
 colcon build --event-handlers console_cohesion+
 source install/setup.bash
+
+# Run rviz
+ov_docker ov_ros2_22_04 bash
+source catkin_ws/install/setup.bash
+ros2 run rviz2 rviz2 -d /catkin_ws/src/open_vins/ov_msckf/launch/display_ros2.rviz
 
 # Run the simulation
 ros2 run ov_eval plot_trajectories none src/open_vins/ov_data/sim/udel_gore.txt
@@ -109,7 +136,9 @@ For running the node in ros2, use the `src/open_vins/ov_msckf/launch/subscribe.l
 
 ```bash
 # Run rviz in one terminal to view results
-ov_docker ov_ros2_22_04 ros2 run rviz2 rviz2 -d /catkin_ws/src/open_vins/ov_msckf/launch/display_ros2.rviz
+ov_docker ov_ros2_22_04 bash
+source catkin_ws/install/setup.bash
+ros2 run rviz2 rviz2 -d /catkin_ws/src/open_vins/ov_msckf/launch/display_ros2.rviz
 
 # Run the node in another terminal
 ov_docker ov_ros2_22_04 bash
@@ -118,5 +147,9 @@ export MAKEFLAGS="-j 2"
 colcon build --event-handlers console_cohesion+
 source install/setup.bash
 ros2 launch ov_msckf subscribe.launch.py config:=<config_name>
+
+# Play the data in another terminal
+ov_docker ov_ros2_22_04 bash
+source catkin_ws/install/setup.bash
 ros2 bag play V1_01_easy # replace with bag/mcap file of data
 ```
