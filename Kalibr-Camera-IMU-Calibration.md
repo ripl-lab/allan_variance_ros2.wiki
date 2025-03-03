@@ -84,7 +84,7 @@ source devel/setup.bash
 
 # Run the calibration
 # Here, need to specify models parameter, one for each camera, either pinhole-equi or pinhole-radtan
-rosrun kalibr kalibr_calibrate_cameras --bag /data/realsense_camera_calibration.bag --target /data/april_6x6.yaml --models pinhole-equi pinhole-equi --topics /camera/camera/infra1/image_rect_raw /camera/camera/infra2/image_rect_raw --bag-freq 10.0 --show-extraction
+rosrun kalibr kalibr_calibrate_cameras --bag /data/realsense_camera_calibration.bag --target /data/april_6x6.yaml --models pinhole-radtan pinhole-radtan --topics /camera/camera/infra1/image_rect_raw /camera/camera/infra2/image_rect_raw --bag-freq 10.0 --show-extraction
 ```
 5. Inspect final results in the PDF file that is generated. pay close attention to the final reprojection error graphs, with a good calibration having less than < 0.2-0.5 pixel reprojection errors.
 * ![Camera Intrinsic Calibration Result](images/camera_intrinsic_calibration_result.png)
@@ -155,7 +155,7 @@ source devel/setup.bash
 # Run the calibration
 # Here, need to specify IMU Models, either scale-misalignment or calibrated (default)
 # the --cam config is the yaml generated in the camera calibration in Step 2: Camera Intrinsic Calibration above
-rosrun kalibr kalibr_calibrate_imu_camera --bag [realsense_camera_imu_calibration.bag] --cam [camchain.yaml] --imu [imu.yaml] --imu-models scale-misalignment scale-misalignment --target [target.yaml] --reprojection-sigma 1.0
+rosrun kalibr kalibr_calibrate_imu_camera --bag [realsense_camera_imu_calibration.bag] --cam [camchain.yaml] --imu [imu.yaml] --imu-models calibrated --target [target.yaml] --reprojection-sigma 1.0 --show-extraction
 ```
 5. Inspect the final result. You will want to make sure that the spline fitted to the inertial reading was properly fitted. Your accelerometer and gyroscope errors are within their 3-sigma bounds (if not then your IMU noise or the dataset are incorrect). Ensure that your estimated biases do not leave your 3-sigma bounds. If they do leave then your trajectory was too dynamic, or your noise values are not good. Sanity check your final rotation and translation with hand-measured values.
     * ![Camera-IMU Calibration Result](images/imu_camera_calibration_imu_result.png)
