@@ -72,6 +72,7 @@ sudo make uninstall && make clean && make && sudo make -j$(($(nproc)-1)) install
 
 ```bash
    # Ensure the workspace is built
+   export MAKEFLAGS="-j 2"
    cd ~/ros2_ws && colcon build
 
    # Source your workspace
