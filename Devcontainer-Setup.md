@@ -5,8 +5,8 @@
 3. If you will be using the Realsense camera, install the librealsense libraries locally by following Step 1 in the [Realsense with ROS2 instructions](Realsense-with-ROS2)
 3. Open the allan_variance_ros2 repository in VSCode
 4. Reopen in Container: Use the Command Palette (Ctrl+Shift+P or Cmd+Shift+P on macOS) and select "Remote-Containers: Reopen in Container". This will build the container using the Dockerfile and open your project inside the container
-5. Run `colcon build` to build the workspace: `cd ~/ros2_ws && colcon build`
-5. Run `python3 src/allan_variance_computer.py --input_mcap mcaps/imu_data.mcap --output_dir allan_variance --imu_config_yaml config/realsense_d425i.yaml` to run the allan variance computer
+5. cd into the allan_variance_ros2 folder with `cd allan_variance_ros2`
+6. Run `python3 src/allan_variance_computer.py --input_mcap mcaps/imu_data.mcap --output_dir allan_variance --imu_config_yaml config/realsense_d425i.yaml` to run the allan variance computer
 6. Run `python3 src/allan_variance_analysis.py --data allan_variance/allan_variance.csv` to run the allan variance analysis
 
 Once the repository is open in the container, you can develop as normal following the instructions to perform the conversion.
