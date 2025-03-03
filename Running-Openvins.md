@@ -9,7 +9,7 @@
 
 These instructions are based on the [OpenVINS](https://docs.openvins.com/getting-started.html) guide, adapted to run inside the allan_variance_ros2 docker container (see steps to run here: [devcontainer wiki](Devcontainer-Setup)) for use with the realsense camera.
 
-To try OpenVINS, inside the container:
+### To try OpenVINS, inside the container:
 
 ```bash
 cd ~/ros2_ws
@@ -20,12 +20,12 @@ source install/local_setup.bash
 # Run rviz
 ros2 run rviz2 rviz2 -d src/open_vins/ov_msckf/launch/display_ros2.rviz
 
-# Run the simulation (in separate terminals)
+# Run the simulation
 ros2 run ov_eval plot_trajectories none src/open_vins/ov_data/sim/udel_gore.txt
 ros2 run ov_msckf run_simulation src/open_vins/config/rpng_sim/estimator_config.yaml
 ```
 
-To run the OpenVINS MSCKF Estimator
+### To run the OpenVINS MSCKF Estimator, inside the container:
 
 Source: https://docs.openvins.com/gs-tutorial.html
 
