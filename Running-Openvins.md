@@ -69,3 +69,29 @@ ros2 launch realsense2_camera rs_launch.py enable_accel:=true enable_gyro:=true 
 
 ros2 bag play V1_01_easy # replace with bag/mcap file of data
 ```
+
+Some of the topics published by the MSCKF node are:
+
+| Topic | Message Type |
+|-------|-------------|
+| /ov_msckf/odomimu | nav_msgs/msg/Odometry |
+| /ov_msckf/pathimu | nav_msgs/msg/Path |
+| /ov_msckf/poseimu | geometry_msgs/msg/PoseWithCovarianceStamped |
+| /ov_msckf/loop_feats | sensor_msgs/msg/PointCloud |
+| /ov_msckf/points_slam | sensor_msgs/msg/PointCloud2 |
+
+### Notes on Estimator Configuration
+
+The `estimator_config.yaml` file contains the configuration for the estimator placed in `src/open_vins/ov_msckf/config/<config_name>`. The following are some notes on the parameters in this file. A sample config file for the Intel Realsense D435i camera is provided in [estimator_config.yaml](images/estimator_config.yaml).
+
+- **max_clones**: The maximum number of clones to keep in the state vector. Increasing it allows more clones in the sliding window, but at the cost of increased memory usage and computation time.
+- **max_slam**: The number of features to keep in the state vector. Increasing it allows more features to be tracked, but at the cost of increased memory usage and computation time.
+- **try_zupt**: Whether to try to use zero velocity update (ZUPT) to improve the state estimate. This is a boolean value, set to true to enable ZUPT. it improves initialisation and tracking stability, by reducing the drift while the camera is stationary.
+- **init_window_time**: How many seconds of data to use for initialisation.
+- **init_imu_thresh**: The threshold for motion detection during initialization. Decreased for moresensitive motion detection.
+- **init_max_features**: The maximum number of features to track during initialization. Increase for better initialization, more features to track during initialization.
+- **num_pts**: The number of points per camera used in feature tracking.
+- **fast_threshold**: This is the threshold for fast extraction. Lower means more features, but is more computationally expensive.
+- **grid_x, grid_y**: Extraction sub-grid count for horizontal and vertical direction.
+- **min_px_dist**: This is the distance between features, which should be lowered as more feature points are added. Note that although this can be decreased, features near each other provide less information.
+- **track_frequency**: This is the frequency at which features are tracked, in frames/second.
